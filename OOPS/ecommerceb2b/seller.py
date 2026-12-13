@@ -13,19 +13,22 @@ class Seller:
     def showSellerList(self):
         return self.sellerData
 
-    def getSeller(self):
+    def addSeller(self):
         newData = {}
+        newData["id"] = "sh" + str(len(self.sellerData) + 1)
         newData["name"] = input('sellerName :')
         newData["contact"]= input('sellercontact :')
         newData["location"] = input('sellerlocation :')
-
-        self.setSeller(newData)
-
-    def setSeller(self, data):
-        self.sellerData.append(data)
+        self.sellerData.append(newData)
         print("seller data added successfully")
-    
-    
+        return True
 
-
+    def updateSeller(self, id, data):
+        print(data)
+        for seller in self.sellerData :
+            if(seller["id"])==id:
+                seller.update(data)
+                print("seller update sucessfully")
+                return True
+    
         

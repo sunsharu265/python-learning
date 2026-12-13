@@ -20,12 +20,17 @@ from payment import UPIPayment, CardPayment, CashOnDelivery
 
 
 def show_products(products):
-    print("\n--- Products in our shop ---")
-    number = 1
-    for product in products:
-        print(f"{number}. {product}")       # print() uses Product.__str__
-        number += 1
+    try:
+        print("\n--- Products in our shop ---")
+        number = 1
+        for product in products:
+            print(f"{number}. {product}")       # print() uses Product.__str__
+            number += 1 
+            print("\n--- Products in our shop ---")
 
+    except Exception as e:
+        print("Error while showing products:", e)
+   
 
 def main():
     # ---- 1. The shop adds products (objects of different classes) ----

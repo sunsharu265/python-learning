@@ -1,0 +1,96 @@
+1. Create the Departments table:
+• DeptID (Integer, Primary Key)
+• DeptName (Varchar(50), Not Null)
+• Location (Varchar(50))
+2. Create the Employees table:
+• EmpID (Integer, Primary Key, Auto Increment)
+• FirstName (Varchar(50), Not Null)
+• LastName (Varchar(50), Not Null)
+• Email (Varchar(100), Unique)
+• Salary (Decimal(10, 2))
+• JoinDate (Date)
+• DeptID (Integer, Foreign Key referencing Departments(DeptID))
+
+Part 2: Inserting Data (DML)
+
+Populate both tables with the following sample records.
+3. Insert into Departments:
+• (10, 'Human Resources', 'Mumbai')
+• (20, 'IT & Engineering', 'Bengaluru')
+• (30, 'Sales', 'Delhi')
+• (40, 'Marketing', 'Chennai')
+4. Insert into Employees:
+(Note: Since EmpID is Auto Increment, you can omit it or pass NULL)
+• 'Aarav', 'Sharma', 'aarav.s@company.com', 55000.00, '2023-03-15', 20
+• 'Priya', 'Patel', 'priya.p@company.com', 48000.00, '2022-11-01', 10
+• 'Rohan', 'Verma', 'rohan.v@company.com', 62000.00, '2021-07-20', 20
+• 'Sneha', 'Nair', 'sneha.n@company.com', 45000.00, '2024-01-10', 30
+• 'Vikram', 'Singh', 'vikram.s@company.com', 51000.00, '2023-08-05', 30
+• 'Ananya', 'Das', 'ananya.d@company.com', 40000.00, '2024-02-18', NULL
+
+Part 3: Basic Retrieval & Filtering (SELECT, WHERE, ORDER BY)
+
+Write SQL queries to answer the following:
+5. Retrieve all details of all employees.
+6. Display only the FirstName, LastName, and Salary of employees who earn more than 50000.
+7. Find all employees who work in Department 20.
+8. List all employees whose FirstName starts with the letter 'A'.
+9. Retrieve employees who joined between '2023-01-01' and '2023-12-31'.
+10. Display all employees ordered by their Salary from highest to lowest.
+11. Find employees who have not been assigned to any department yet (DeptID is NULL).
+
+Part 4: Updating & Deleting Data (UPDATE, DELETE)
+
+Write queries to modify existing records:
+12. Increase the salary of 'Priya Patel' to 52000.00.
+13. Assign 'Ananya Das' to the Marketing department (DeptID = 40).
+14. Delete the record of any employee whose salary is less than 42000.00.
+
+Part 5: Aggregations & Joins (GROUP BY, JOIN)
+
+Slightly more challenging queries to tie concepts together:
+15. Count the total number of employees in the company.
+16. Find the average salary of all employees.
+17. Display the total salary paid per department (DeptID and SUM(Salary)).
+18. Write an INNER JOIN query to display each employee's FirstName, LastName, and their corresponding DeptName (instead of just the DeptID).
+19. Write a LEFT JOIN query to list all departments and the names of employees working in them (including departments with zero employees).
+
+Bonus: Table Alteration (ALTER)
+
+20. Add a new column named PhoneNumber (VARCHAR(15)) to the Employees table.
+Would you like me to provide the complete SQL solutions for these questions, or give you a different set of practice problems focused on a specific topic like Joins or Subqueries?
+AI can make mistakes, so double-check responses                        
+
+Web results
+
+
+MySQL Assignment Questions and Solutions | PDF | Sql
+
+
+Scribd
+https://www.scribd.com › document › MySQL-assignm...
+The document contains three tables (ACTIVITY, COACH, GAMES) with questions about writing SQL queries to retrieve, insert, and delete data from the tables.Read more
+
+MySQL Exercises, Practice, Solution
+
+
+w3resource
+https://www.w3resource.com › mysql-exercises
+5 Mar 2025 — This section is designed for beginners to advanced users to enhance their SQL skills with exercises. Happy Coding! List of MySQL Exercises.Read more
+
+MySQL Exercises
+
+
+W3Schools
+https://www.w3schools.com › mysql › mysql_exercises
+The exercises are a mix of "multiple choice" and "fill in the blanks" questions. There are between 3 and 9 questions in each category.
+
+MySQL Assignments for Students | Practice Basic to ...
+
+
+Learn2Earn Labs
+https://learntoearnlabs.com › assignments › mysql-assig...
+Access topic-wise MySQL assignments with 20 basic, 20 intermediate & 10 advanced questions. Practice queries, joins, aggregation, indexing & transactions.
+          
+Find related products & services
+              

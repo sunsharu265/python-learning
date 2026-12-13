@@ -1,0 +1,138 @@
+-- create
+CREATE TABLE STUDENT (
+  studentId INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  age TEXT NOT NULL,
+  class TEXT NOT NULL
+);
+
+-- insert
+INSERT INTO STUDENT VALUES (0001, 'Clark',15, 'sixth');
+INSERT INTO STUDENT VALUES (0002, 'Dave', 15, 'sixth');
+INSERT INTO STUDENT VALUES (0003, 'Ava', 15, 'sixth');
+
+-- fetch 
+SELECT * FROM STUDENT WHERE class = 'sixth';
+ 2 -- create
+CREATE TABLE EMPLOYEE (
+  EMPLOYEEID int primary key not null auto_increment,
+  firstname text not null,
+  lastname text not null,
+  emailid text,
+  salary decimal(10,2),
+  join_date DATE
+);
+INSERT INTO EMPLOYEE(EMPLOYEEID,firstname,lastname,emailid,salary,join_date)
+values
+  (01,'ktk','kishore','ktkkishore@gmail.com',20000,'2026-09-05'),
+  (02,'sharu','latha','sharulatha@gmail.com',25000,'2026-10-26'),
+  (03,'priya','darsan','priyadarsan@gmail.com',27000,'2026-11-01'),
+  (04,'divya','sankar','divyasankar@gmail.com',30000,'2026-11-10'),
+  (05,'sankar','cinaraj','sankarcinaraj@gmail.com',35000,'2026-11-20');
+
+  select * from EMPLOYEE;
+    select EMPLOYEEID,firstname,salary,join_date
+  from EMPLOYEE
+3-- create
+CREATE TABLE people (
+  number_of_people INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  location TEXT NOT NULL,
+  departnment TEXT NOT NULL
+);
+
+-- insert
+INSERT INTO people VALUES (10, 'john', 'uthangarai','human rescource');
+INSERT INTO people VALUES (20, 'Dave', 'hosur','it enginner');
+INSERT INTO people VALUES (30, 'Ava', 'chennai','sales');
+INSERT INTO people VALUES (40,'sharu','delhi','marketing');
+
+SELECT name, departnment from people where location='chennai';
+4-- create
+CREATE TABLE people (
+  number_of_peopleid INTEGER PRIMARY KEY auto_increment,
+  UPDATE people
+set salary=salary*1.10;
+
+5 SELECT * from people;
+SELECT number_of_peopleid , salary
+from people
+ where number_of_peopleid >=20 ;
+6 SELECT number_of_peopleid, name, location ,salary
+from people
+order by name ASC;
+7-- create
+create table employee(
+employeeid text not null,
+name text not null,
+department text null
+);
+
+insert into employee values('em20','sanjay','sales');
+insert into employee values('em21','john','null');
+insert into employee values('em22','priya','it enginner');
+insert into employee values('em23','abi','digital marketing');
+insert into employee values('em24','jaison','null');
+
+select * from employee
+where department = 'null';
+update employee
+set salary = 52000
+where name = 'priya' and salary=31000;
+
+select * from employee;
+8 update employee
+set
+  employeeid = 'em22',
+  department = 'it engineer',
+  salary = 52000
+where name ='priya' and salary =31000;
+
+9 select * from employee;
+delete from employee
+where salary = 25000;
+
+select * from employee;
+
+import random
+print("welcome to rock, paper, siccors")
+name=input("enter your name vs computer")
+user = input("select one ,rock, paper,scissors")
+computer = random.choice(["rock", "paper" ,"scissors"])
+print("user choice:",user)
+print("computer choice:",computer)
+print("display the rules")
+print("1. rock beats scissors")
+print("2. scissors beats paper")
+print("3. paper beats rock")
+print("4. same choice draw")
+if user == computer:
+    print ("draw match")
+elif user =="rock" and computer== "scissors":
+    print(" you wins!")
+elif user=="scissors" and computer== "paper":
+    print("you wins!")
+elif user =="paper" and computer == "rock":
+    print("you wins!")  
+else:
+    print("computer wins!")
+while True:
+    user = input("do you want to play again yes /no")
+    if user == "yes":
+        user = input("select one ,rock, paper,scissors")
+        computer = random.choice(["rock", "paper" ,"scissors"])
+        print("user choice:",user)
+        print("computer choice:",computer)
+        if user==computer:
+            print("match draw")
+        elif user =="rock" and computer== "scissors":
+            print(" you wins!")
+        elif user=="scissors" and computer== "paper":
+            print("you wins!")
+        elif user =="paper" and computer == "rock":
+            print("you wins!")  
+        else:
+            print("computer wins")
+    elif user =="no":
+        print("thanks for playing!")
+        break              

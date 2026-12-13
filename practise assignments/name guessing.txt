@@ -1,0 +1,33 @@
+import random
+name=input("enter your name:")
+print("welcome to number guessing game!")
+print("gess a num between 1 and 100 ")
+gess_num = random.randint(1,100)
+player=int(input("enter your guess_num:"))
+secreat_num =54
+print("display rules")
+print ( "max_attempts=7")
+attempts =7
+if player==secreat_num:
+    print("you win!")
+elif player> secreat_num:
+    print("too high!")
+else:
+    print("too low!")
+while attempts>0:
+    player=int(input("enter your guess_num:"))
+    if player==secreat_num:
+        print("you win!")
+    elif player> secreat_num:
+        print("too high!")
+    elif player< secreat_num:
+        print("too low!")
+    attempts-=1 
+    print("remaining attempts:",attempts)
+    
+print ("thanks for playing!")                    
+01,'ktk','kishore','ktkkishore@gmail.com',20000,'2026-09-05'),
+  (02,'sharu','latha','sharulatha@gmail.com',25000,'2026-10-26'),
+  (03,'priya','darsan','priyadarsan@gmail.com',27000,'2026-11-01'),
+  (04,'divya','sankar','divyasankar@gmail.com',30000,'2026-11-10'),
+  (05,'sankar','cinaraj','sankarcinaraj@gmail.com',35000,'2026-11-20');
