@@ -71,6 +71,7 @@ Learning work must never overlap with my existing databases and tables.
   | `learning_shop` | the thread project, `learning/shop_project/` |
   | `learning_shop_test` | tests for the thread project (topic 9) |
   | `food_delivery_practice` | `learning/05_mysql/practice_problems.sql` |
+  | `recap_shop` | the recap repo `shop-api`, outside this repo (guide: `learning/recap_project/README.md`) |
   | `<something>_practice` | any new practice set; pick a new name and add it to this table |
 
 - Never read, change, drop or add tables in `sampleEcomDB`, `ktkcompany`,

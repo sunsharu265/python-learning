@@ -39,6 +39,14 @@ common mistakes -> practice problems**.
 5. **Ask for a review**: type `/review-practice` and name your file.
 6. **Commit** your work with Git (that is topic 4 practice too).
 
+## Guides
+
+| Guide | Read it when |
+|-------|--------------|
+| [HOW_PRACTICE_FILES_WORK.md](HOW_PRACTICE_FILES_WORK.md) | Before your first practice file: the steps, and what `[TODO]`/`[FAIL]`/`[ERROR]`/`[PASS]` mean |
+| [weekly_plans/](weekly_plans/) | Every Monday: the plan for the week |
+| [recap_project/README.md](recap_project/README.md) | After a block of topics: rebuild it from memory in your own Git repository |
+
 ## How to use the practice problem files
 
 The Python, OOPS and DSA practice files check your answers for you:
