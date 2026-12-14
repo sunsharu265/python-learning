@@ -1,0 +1,3 @@
+# Secret settings (passwords) - never push these to GitHub.
+# .env.example is NOT ignored: it is the safe template without real values.
+.env
