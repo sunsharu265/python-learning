@@ -12,7 +12,7 @@ Your earlier e-commerce work stays exactly as it is, so nothing overlaps:
 |---|---|---|
 | Folder | `OOPS/ecommerce/`, `eCommerceDBconnection/` | `learning/shop_project/` |
 | Database | `sampleEcomDB` | `learning_shop` |
-| Tables | `product` | `products`, `customers`, `orders`, `order_items` |
+| Tables | `products` | `products`, `customers`, `orders`, `order_items` |
 | Connection | `eCommerceDBconnection/db_connection.py` (reads `DB_NAME`) | [db.py](db.py) (database name fixed, never reads `DB_NAME`) |
 
 Your other databases (`ktkcompany`, `sharucollege`) and the MySQL practice database

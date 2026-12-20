@@ -1,7 +1,7 @@
 """
 product_crud.py
 ---------------
-CRUD (Create, Read, Update, Delete) for the `product` table using plain
+CRUD (Create, Read, Update, Delete) for the `products` table using plain
 MySQL queries.
 
 This class never opens a connection itself. It receives a DBConnection,
@@ -20,7 +20,7 @@ from db_connection import DBConnection
 
 class ProductCRUD:
     CREATE_TABLE_SQL = """
-        CREATE TABLE IF NOT EXISTS product (
+        CREATE TABLE IF NOT EXISTS products (
             product_id    INT AUTO_INCREMENT PRIMARY KEY,
             product_name  VARCHAR(100)   NOT NULL,
             category      VARCHAR(50),
@@ -49,7 +49,7 @@ class ProductCRUD:
         self.db = db
 
     def create_table(self):
-        """Create the product table if it does not exist yet."""
+        """Create the products table if it does not exist yet."""
         self.db.execute(self.CREATE_TABLE_SQL)
 
     # ------------------------------------------------------------------ #
@@ -64,7 +64,7 @@ class ProductCRUD:
             self._clean_stock(stock),
         )
         sql = """
-            INSERT INTO product (product_name, category, price, stock)
+            INSERT INTO products (product_name, category, price, stock)
             VALUES (%s, %s, %s, %s)
         """
         _, new_id = self.db.execute(sql, values)
@@ -95,7 +95,7 @@ class ProductCRUD:
                 raise ValueError(f"Product #{number} {product!r} is invalid: {e}") from None
 
         sql = """
-            INSERT INTO product (product_name, category, price, stock)
+            INSERT INTO products (product_name, category, price, stock)
             VALUES (%s, %s, %s, %s)
         """
         return self.db.execute_many(sql, rows)
@@ -105,12 +105,12 @@ class ProductCRUD:
     # ------------------------------------------------------------------ #
     def get_product(self, product_id):
         """Return one product as a dict, or None if it does not exist."""
-        sql = f"SELECT {self.SELECT_COLUMNS} FROM product WHERE product_id = %s"
+        sql = f"SELECT {self.SELECT_COLUMNS} FROM products WHERE product_id = %s"
         return self.db.fetch_one(sql, (self._clean_id(product_id),))
 
     def get_all_products(self):
         """Return every product as a list of dicts (empty list if none)."""
-        sql = f"SELECT {self.SELECT_COLUMNS} FROM product ORDER BY product_id"
+        sql = f"SELECT {self.SELECT_COLUMNS} FROM products ORDER BY product_id"
         return self.db.fetch_all(sql)
 
     def search_products(self, keyword):
@@ -118,7 +118,7 @@ class ProductCRUD:
         if not isinstance(keyword, str) or not keyword.strip():
             raise ValueError("Search keyword cannot be empty")
         sql = f"""
-            SELECT {self.SELECT_COLUMNS} FROM product
+            SELECT {self.SELECT_COLUMNS} FROM products
             WHERE product_name LIKE %s
             ORDER BY product_name
         """
@@ -156,7 +156,7 @@ class ProductCRUD:
             values.append(cleaners[column](value))
         values.append(product_id)
 
-        sql = f"UPDATE product SET {', '.join(set_parts)} WHERE product_id = %s"
+        sql = f"UPDATE products SET {', '.join(set_parts)} WHERE product_id = %s"
         rows_matched, _ = self.db.execute(sql, values)
         return rows_matched > 0
 
@@ -165,7 +165,7 @@ class ProductCRUD:
     # ------------------------------------------------------------------ #
     def delete_product(self, product_id):
         """Delete a product. Returns True if deleted, False if it did not exist."""
-        sql = "DELETE FROM product WHERE product_id = %s"
+        sql = "DELETE FROM products WHERE product_id = %s"
         rows_deleted, _ = self.db.execute(sql, (self._clean_id(product_id),))
         return rows_deleted > 0
 
