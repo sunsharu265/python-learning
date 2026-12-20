@@ -136,3 +136,34 @@ while True:
     elif user =="no":
         print("thanks for playing!")
         break              
+		import socket
+import json
+from shop_server import HOST,PORT,start_in_background
+BASE_URL = start_in_background()
+new_item =(
+     {"id": 6, 
+      "name": "vada", 
+      "price": 10, 
+      "category": "snack"})
+body = json.dumps(new_item)
+content_length =len(body.encode("utf-8"))
+request_text=(
+    "POST /menu HTTP/1.1\r\n"
+    f"host:{HOST}:{PORT}\r\n"
+    "content-type: application/json\r\n"
+    f"content-length:{content_length}\r\n"
+    "connection: close\r\n"
+    "\r\n"
+    f"{body}"
+)
+with socket.create_connection((HOST,PORT))as phone_line:
+    phone_line.sendall(request_text.encode("utf-8"))
+    response_bytes=b""
+    while True:
+        chunk=phone_line.recv(1024)
+   
+        if not chunk:
+            break
+        response_bytes+=chunk
+print(response_bytes.decode("utf-8"))  
+    

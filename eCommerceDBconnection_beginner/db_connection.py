@@ -29,11 +29,11 @@ class DBConnection:
     # Put your own MySQL password in password="" below.
     # (Do not push your real password to GitHub!)
     def __init__(self, host="localhost", user="root", password="",
-                 database="sampleEcomDB", port=3306):
+                 database="ktkcompany", port=3306):
         self.host = host
         self.user = user
         self.password = password
-        self.database = database
+        self.database = "ktkcompany"
         self.port = port
         self.conn = None    # no connection yet
 
@@ -44,11 +44,11 @@ class DBConnection:
                 host=self.host,
                 user=self.user,
                 password=self.password,
-                database=self.database,
+                database="ktkcompany",
                 port=self.port
             )
             if self.conn.is_connected():
-                print("Successfully connected to", self.database, "database!")
+                print("Successfully connected to", self.database)
             return self.conn
 
         except Error as e:

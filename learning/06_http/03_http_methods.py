@@ -31,10 +31,9 @@ IDEMPOTENT = doing it 5 times leaves the server the same as doing it once.
     POST     no      NO  - two POSTs = two orders
     PUT      no      yes - the same full slip twice = same order
     PATCH    no      not promised (depends on the change)
-    DELETE   no      yes - after the first, it is already gone
+    DELETE   no      yes  - after the first, it is already gone
 
 SYNTAX (requests library)
--------------------------
     requests.get(url, params={...})       # read; options go in the query
     requests.post(url, json={...})        # create; data goes in the body
     requests.put(url, json={...})         # replace; send ALL fields
