@@ -70,7 +70,7 @@ overlaps with your earlier work:
 |---|---|---|
 | Folder | `OOPS/ecommerce/`, `eCommerceDBconnection/` | `learning/shop_project/` |
 | Database | `sampleEcomDB` (and `ktkcompany`, `sharucollege`) | `learning_shop` |
-| Tables | `product` | `products`, `customers`, `orders`, `order_items` |
+| Tables | `products` | `products`, `customers`, `orders`, `order_items` |
 
 The MySQL practice uses one more separate database, `food_delivery_practice`.
 

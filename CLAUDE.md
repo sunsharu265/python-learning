@@ -76,6 +76,9 @@ Learning work must never overlap with my existing databases and tables.
 
 - Never read, change, drop or add tables in `sampleEcomDB`, `ktkcompany`,
   `sharucollege`, or any database not in the table above.
+  One exception, because I asked for it: `httpLocalTest/` (steps 3 and 4) reads and
+  writes rows in my existing `sampleEcomDB.products` table. It must never create, alter
+  or drop anything in `sampleEcomDB`, and no other learning code may use it.
 - Every SQL file starts with `CREATE DATABASE IF NOT EXISTS <name>;` and `USE <name>;`,
   so it can't run inside another database by accident. Prefer `IF NOT EXISTS` and
   `INSERT IGNORE`, so a re-run keeps my data. A `DROP` may only name a learning database.

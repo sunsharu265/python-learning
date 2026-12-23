@@ -98,7 +98,7 @@ STYLE_CSS = "body { font-family: Arial, sans-serif; background: #fdf6ec; }\n"
 ROUTES = [
     ("/", {"GET": "home"}),
     ("/style.css", {"GET": "style"}),
-    ("/menu", {"GET": "list_menu"}),
+    ("/menu", {"GET": "list_menu",}),
     ("/menu/<id>", {"GET": "get_menu_item"}),
     ("/old-menu", {"GET": "old_menu"}),
     ("/orders", {"POST": "create_order"}),
@@ -252,7 +252,6 @@ class ShopHandler(BaseHTTPRequestHandler):
         if item_id not in MENU:
             raise BadRequest(404, f"No menu item with id {item_id}")
         self._send_json(200, MENU[item_id])
-
     def old_menu(self):
         self._send(301, extra_headers={"Location": "/menu"})
 

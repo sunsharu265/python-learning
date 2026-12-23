@@ -52,7 +52,7 @@ HOW TO RUN
 ----------
     python learning/06_http/01_what_is_http.py
 
-This lesson opens a small pretend chai shop on your own computer
+0This lesson opens a small pretend chai shop on your own computer
 (shop_server.py), so it works without the internet.
 """
 
@@ -139,8 +139,7 @@ for item in menu:
 #   2. Filter Coffee   Rs 25
 #   3. Samosa          Rs 15
 #   4. Bun Butter Jam  Rs 30
-#   5. Ginger Tea      Rs 22
-
+#   5. Ginger Tea      Rs 2
 
 # ---------------------------------------------------------------
 # Example 4: your browser is just another client

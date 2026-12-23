@@ -9,6 +9,20 @@ sends HTTP requests and gets HTTP responses back. REST APIs (topic 7), testing w
 apps (topic 9) and running servers on Linux (topic 8) all build on this. Once you
 understand one request and one response, the whole web stops being magic.
 
+## Start here: build a simple API (backend only, test with Postman)
+
+Before the lessons, go through the two small samples in [httplocaltest/](httplocaltest/).
+Each one is a server you start in a terminal and then call from the Postman desktop app.
+There is no HTML: they answer in JSON, like real backend APIs.
+
+| # | File | What it shows | Port | Run |
+|---|------|---------------|------|-----|
+| 1 | [server.py](httplocaltest/server.py) | A minimal API: GET `/`, GET `/menu`, POST `/greet`, 404 and 400 | 8100 | `python learning/06_http/httplocaltest/server.py` |
+| 2 | [crud.py](httplocaltest/crud.py) | Create, Read, Update, Delete menu items with POST, GET, PUT, DELETE | 8200 | `python learning/06_http/httplocaltest/crud.py` |
+
+The top of each file lists the Postman requests to send, in order, with the response you
+should get. Press `Ctrl+C` in the terminal to stop the server.
+
 ## The chai shop server
 
 All lessons talk to a small pretend shop that runs **on your own computer**:

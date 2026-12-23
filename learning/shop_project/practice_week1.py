@@ -112,8 +112,17 @@ def low_stock(conn, limit):
                                      ("Python Programming Book", 15)]
              (the keyboard has exactly 20, so it is NOT on the list)
     """
-    raise NotImplementedError  # delete this line and write your code
-
+    sql="""
+    SELECT product_name,stock
+    from products
+    where stock<%s,20
+    order by stock asc,product_name asc;
+    """
+cursor= conn.cursor()
+cursor.execute(sql, (limit,))
+result=cursor.fetchall()
+cursor.close()
+#return result
 
 # ---------------------------------------------------------------
 # Problem 2: New stock arrived  (UPDATE + commit)         Level: Easy
@@ -127,7 +136,27 @@ def restock(conn, product_id, quantity):
 
     Example: restock(conn, 6, 40) -> 40      restock(conn, 6, 0) -> ValueError
     """
-    raise NotImplementedError  # delete this line and write your code
+    def restock(conn, product_id, quantity):
+        if not isinstance(quantity, int):
+            raise ValueError("Quantity must be a whole number above 0")
+    sql="""
+    update products
+    set stock = stock + %s
+    where id= %s
+    """
+    cursor=conn.cursor() 
+    cursor.excute(sql,(quantity,product_id))
+    if cursor.rowcount ==0:
+        cursor.close()
+        raise LookupError("product not found")
+    cursor.execute(
+        "select from products where id= %s," 
+         (product_id,)
+    )
+    result=cursor.fetchone()
+    cursor.close()
+    return result[0]
+print(restock(conn,6,40))
 
 
 # ---------------------------------------------------------------

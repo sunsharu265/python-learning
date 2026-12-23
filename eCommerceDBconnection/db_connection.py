@@ -8,7 +8,7 @@ writing the connect / cursor / commit / rollback / close code every time.
 
 Usage:
     with DBConnection() as db:
-        rows = db.fetch_all("SELECT * FROM product")
+        rows = db.fetch_all("SELECT * FROM products")
 
 Connection settings come from the .env file in this folder, so the password
 is never written in the code (this repo is pushed to GitHub, and .env is
